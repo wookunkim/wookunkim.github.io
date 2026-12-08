@@ -65,6 +65,9 @@
         resource.rel = 'noopener noreferrer';
       }
       links.appendChild(resource);
+    } else if (kind === 'working') {
+      const availability = article.querySelector('.paper-links .availability-note');
+      if (availability) links.appendChild(availability.cloneNode(true));
     }
 
     const cesifoResource = [...article.querySelectorAll('.paper-links a')]
